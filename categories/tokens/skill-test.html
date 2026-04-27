@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token Skill 测试页</title>
+    <style>
+      :root {
+        color-scheme: light;
+
+        /* B/C/E: 基础颜色与透明度 */
+        --dark: #000000;
+        --n1: #313438;
+        --n2: #60656c;
+        --n3: #92989f;
+        --n6: #dadde0;
+        --n8: #f3f4f6;
+        --n9: #f7f8fa;
+        --light: #ffffff;
+
+        --brand-2: #1a7af8;
+        --brand-3: #338bff;
+        --brand-4: #4d9aff;
+        --success-2: #16d9a8;
+        --warning-2: #ffab00;
+        --error-2: #ff2b00;
+
+        --n1-70: rgba(49, 52, 56, 0.7);
+        --n1-50: rgba(49, 52, 56, 0.5);
+        --n1-30: rgba(49, 52, 56, 0.3);
+        --n1-12: rgba(49, 52, 56, 0.12);
+        --n1-8: rgba(49, 52, 56, 0.08);
+        --n1-4: rgba(49, 52, 56, 0.04);
+        --light-70: rgba(255, 255, 255, 0.7);
+        --light-12: rgba(255, 255, 255, 0.12);
+
+        /* D: 渐变 */
+        --gradient-brand: linear-gradient(to right, #33adff, #1a7af8);
+        --gradient-success: linear-gradient(to right, #61f2da, #16d9b8);
+
+        /* F */
+        --shadow-light-xs: 2px 2px 4px 0 rgba(49, 52, 56, 0.08);
+        --shadow-light-m: 4px 4px 12px 0 rgba(49, 52, 56, 0.08);
+        --shadow-light-l: 4px 4px 24px 0 rgba(49, 52, 56, 0.08);
+        --shadow-dark-m: 4px 4px 12px 0 rgba(0, 0, 0, 0.12);
+
+        /* J */
+        --font-family-base: "Penrose", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Microsoft YaHei", Helvetica, Arial, sans-serif;
+        --font-size-14: 14px;
+        --line-height-14-single: 20px;
+        --font-size-18: 18px;
+        --line-height-18-single: 26px;
+        --space-text-visual-16: 6px;
+
+        /* K */
+        --radius-circle: 50%;
+        --radius-xl: 12px;
+        --radius-l: 8px;
+        --radius-s: 6px;
+        --radius-xs: 4px;
+        --radius-xxs: 3px;
+        --radius-variable-8-4: 12px;
+        --radius-ex-panel: 12px 12px 0 0;
+
+        --bg: var(--n9);
+        --surface: var(--light);
+        --text-primary: var(--n1);
+        --text-secondary: var(--n1-70);
+        --border: var(--n1-12);
+        --card-shadow: var(--shadow-light-m);
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #1b1f24;
+        --surface: #21262d;
+        --text-primary: var(--light);
+        --text-secondary: var(--light-70);
+        --border: var(--light-12);
+        --card-shadow: var(--shadow-dark-m);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-family-base);
+        background: var(--bg);
+        color: var(--text-primary);
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .title {
+        font-size: var(--font-size-18);
+        line-height: var(--line-height-18-single);
+        font-weight: 600;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-primary);
+        padding: 8px 12px;
+        border-radius: var(--radius-s);
+        cursor: pointer;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-l);
+        box-shadow: var(--card-shadow);
+        padding: 14px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .swatch {
+        min-width: 94px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xs);
+        overflow: hidden;
+      }
+
+      .swatch-color {
+        height: 34px;
+      }
+
+      .swatch-label {
+        padding: 6px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .chip {
+        border-radius: var(--radius-circle);
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        background: var(--n1-4);
+        font-size: 12px;
+      }
+
+      .demo-button {
+        border: none;
+        color: #fff;
+        background: var(--brand-2);
+        border-radius: var(--radius-s);
+        box-shadow: var(--shadow-light-xs);
+        padding: 8px 12px;
+      }
+
+      .demo-button:hover {
+        background: var(--brand-3);
+      }
+
+      .demo-button:active {
+        filter: brightness(0.94);
+      }
+
+      .gradient-pill {
+        border-radius: var(--radius-circle);
+        padding: 8px 14px;
+        color: #fff;
+        background: var(--gradient-brand);
+        display: inline-block;
+      }
+
+      .text-sample {
+        display: grid;
+        gap: 2px;
+      }
+
+      .text-title {
+        font-size: var(--font-size-18);
+        line-height: var(--line-height-18-single);
+        font-weight: 600;
+      }
+
+      .text-body {
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-14-single);
+        color: var(--text-secondary);
+      }
+
+      .radius-boxes {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .radius-item {
+        width: 64px;
+        height: 48px;
+        border: 1px dashed var(--text-secondary);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+      }
+
+      .checklist {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .footer {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <div class="container">
+      <div class="topbar">
+        <div class="title">Token Skill 测试页（A-K 全量）</div>
+        <button id="themeToggle" class="btn" type="button">切换暗色</button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h3>A/B/C 颜色检查</h3>
+          <div class="row">
+            <div class="swatch"><div class="swatch-color" style="background:#313438"></div><div class="swatch-label">N1</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#60656c"></div><div class="swatch-label">N2</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#1a7af8"></div><div class="swatch-label">Brand-2</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#16d9a8"></div><div class="swatch-label">Success-2</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#ffab00"></div><div class="swatch-label">Warning-2</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#ff2b00"></div><div class="swatch-label">Error-2</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>D 渐变检查</h3>
+          <div class="row">
+            <span class="gradient-pill">Brand Gradient</span>
+            <span class="gradient-pill" style="background:var(--gradient-success)">Success Gradient</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>E/F 透明度与阴影检查</h3>
+          <div class="row">
+            <button class="demo-button">按钮（Brand + Shadow）</button>
+            <span class="chip">Chip 50%</span>
+          </div>
+          <div style="margin-top:10px;padding:10px;background:var(--n1-4);border:1px solid var(--border);border-radius:var(--radius-xs);">
+            背景: N1 4%，边框: 12%，文字: 70%
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>G/H/I 材质组合检查</h3>
+          <div style="border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-light-l);padding:12px;">
+            Modal/Card 风格样例（圆角12 + 高级阴影）
+          </div>
+          <div style="margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-l);box-shadow:var(--shadow-light-xs);padding:10px;">
+            Button/Tabs 风格样例（圆角8 + 轻阴影）
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>J 字体系统检查</h3>
+          <div class="text-sample">
+            <div class="text-title">标题 18 / 26 / 600</div>
+            <div class="text-body">正文 14 / 20 / secondary</div>
+            <div class="text-body" style="display:flex;gap:var(--space-text-visual-16);">
+              <span>图标位</span><span>文字间距 6px</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>K 圆角系统检查</h3>
+          <div class="radius-boxes">
+            <div class="radius-item" style="border-radius:var(--radius-xl)">XL</div>
+            <div class="radius-item" style="border-radius:var(--radius-l)">L</div>
+            <div class="radius-item" style="border-radius:var(--radius-s)">S</div>
+            <div class="radius-item" style="border-radius:var(--radius-xs)">XS</div>
+            <div class="radius-item" style="border-radius:var(--radius-xxs)">XXS</div>
+            <div class="radius-item" style="border-radius:var(--radius-ex-panel)">EX</div>
+            <div class="radius-item" style="border-radius:var(--radius-circle);width:48px;height:48px;">50%</div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:12px;">
+        <h3>调用核对清单（给 AI / 人工评审）</h3>
+        <ol class="checklist">
+          <li>是否使用 token 变量而非业务硬编码（演示色块除外）</li>
+          <li>是否按 A 全局规则优先级处理冲突</li>
+          <li>是否同时给出 light/dark 主题值</li>
+          <li>组件场景是否优先走 G/H/I 成套材质</li>
+          <li>字体与圆角是否来自 J/K，不随意新增值</li>
+        </ol>
+        <div class="footer">文件路径：categories/tokens/skill-test.html</div>
+      </section>
+    </div>
+
+    <script>
+      const btn = document.getElementById("themeToggle");
+      const body = document.body;
+      btn.addEventListener("click", () => {
+        const next = body.getAttribute("data-theme") === "light" ? "dark" : "light";
+        body.setAttribute("data-theme", next);
+        btn.textContent = next === "light" ? "切换暗色" : "切换亮色";
+      });
+    </script>
+  </body>
+</html>
